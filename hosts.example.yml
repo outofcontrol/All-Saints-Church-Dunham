@@ -1,0 +1,6 @@
+# Copy to hosts.yml, which git ignores, and fill in the real values.
+hosts:
+  production:
+    hostname: server.example.com
+    remote_user: deploy
+    deploy_path: /var/www/all-saints-church-dunham
