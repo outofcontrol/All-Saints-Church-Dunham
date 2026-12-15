@@ -30,6 +30,14 @@ The page shows the first Sunday of the month at 11:00 a.m., Dunham time. It move
 * Local: PHP 8.3 or later and Deployer 8 (`composer global require deployer/deployer:^8.0`)
 * Server: SSH access, git, and a user with write access to the deploy path
 
+### Cloudflare
+
+The site runs behind the Cloudflare proxy.
+
+* Set `hostname` in `hosts.yml` to the origin IP or a DNS only (grey cloud) name. The proxy does not carry SSH on port 22.
+* Cloudflare caches CSS, JavaScript and images, but not HTML by default. `deploy:version_assets` adds the git revision to each asset URL in the deployed `index.html`. No cache purge is needed after a deploy or a rollback.
+* A "Cache Everything" rule also caches the HTML and requires a purge after each deploy.
+
 ### First deployment
 
 1. Create the hosts file and set `hostname`, `remote_user` and `deploy_path`.

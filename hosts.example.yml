@@ -1,6 +1,9 @@
 # Copy to hosts.yml, which git ignores, and fill in the real values.
 hosts:
   production:
-    hostname: server.example.com
+    # The origin IP or a DNS only (grey cloud) name. Cloudflare's proxy does not carry SSH on port 22.
+    hostname: 203.0.113.10
     remote_user: deploy
+    identity_file: ~/.ssh/allsaints_deploy
+    ssh_arguments: ["-o IdentitiesOnly=yes"]
     deploy_path: /var/www/all-saints-church-dunham
