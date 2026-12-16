@@ -82,7 +82,7 @@
 
   const service = nextService();
 
-  document.getElementById('next-date').textContent = new Intl.DateTimeFormat('en-US', {
+  document.getElementById('next-date').textContent = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'UTC',
     dateStyle: 'full',
   }).format(service.start);
